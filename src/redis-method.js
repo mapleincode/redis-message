@@ -453,7 +453,7 @@ class RedisMethod {
             }
             for (let i = 1; i < dataResults.length; i += 2) {
                 const data = this.unpackMessage(dataResults[i][1]);
-                const messageId = dataResults[(i - 1) / 2][1];
+                const messageId = realResults[(i - 1) / 2];
                 if (data && messageId) { // 目前存在 BUG 导致可能 message data 为空
                     data.messageId = messageId;
                     list.push(data);
